@@ -58,6 +58,7 @@
     <div class="header-actions">
       <button type="button" class="btn" id="export-btn">Export</button>
       <button type="button" class="btn" id="import-btn">Import</button>
+      <button type="button" class="btn" id="change-password-btn">Change password</button>
       <button type="button" class="btn" id="lock-btn">Lock</button>
     </div>
   </header>
@@ -154,6 +155,51 @@
     <footer class="dialog-actions">
       <button type="button" class="btn" data-close-dialog>Cancel</button>
       <button type="submit" class="btn primary">Import &amp; merge</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="change-password-dialog" aria-labelledby="change-password-title">
+  <form id="change-password-form" novalidate>
+    <div class="dialog-head">
+      <h2 id="change-password-title">Change master password</h2>
+      <button type="button" class="icon-btn" data-close-dialog aria-label="Close dialog">&#215;</button>
+    </div>
+    <p class="dialog-text">Your vault is re-encrypted with the new password. You will stay unlocked after the change.</p>
+
+    <div class="field">
+      <label for="current-password">Current password</label>
+      <div class="input-with-action">
+        <input type="password" id="current-password" name="current-password" autocomplete="current-password" required autofocus>
+        <button type="button" class="ghost-btn" id="toggle-current-password" aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+      <p class="field-error" id="current-password-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="new-password">New password</label>
+      <p id="new-password-hint" class="hint">Use at least 8 characters.</p>
+      <div class="input-with-action">
+        <input type="password" id="new-password" name="new-password" autocomplete="new-password" required minlength="8" aria-describedby="new-password-hint">
+        <button type="button" class="ghost-btn" id="toggle-new-password" aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+      <p class="field-error" id="new-password-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="confirm-password">Confirm new password</label>
+      <div class="input-with-action">
+        <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required minlength="8">
+        <button type="button" class="ghost-btn" id="toggle-confirm-password" aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+      <p class="field-error" id="confirm-password-error" hidden></p>
+    </div>
+
+    <p id="change-password-error" class="error" role="status" aria-live="polite"></p>
+
+    <footer class="dialog-actions">
+      <button type="button" class="btn" data-close-dialog>Cancel</button>
+      <button type="submit" class="btn primary">Update password</button>
     </footer>
   </form>
 </dialog>

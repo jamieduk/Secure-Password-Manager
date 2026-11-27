@@ -184,6 +184,20 @@ code {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
+.field input[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.field .hint { margin: -2px 0 7px; }
+
+.field-error {
+  margin: 7px 0 0;
+  color: var(--danger);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
 .input-with-action { position: relative; }
 
 .input-with-action input { padding-inline-end: 70px; }
@@ -647,8 +661,12 @@ dialog form > .dialog-actions:first-of-type { margin-block-start: 6px; }
   .auth-card { padding: 26px 20px 22px; }
 
   .app-header { align-items: flex-start; }
-  .header-actions { width: 100%; }
-  .header-actions .btn { flex: 1; }
+  .header-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .header-actions .btn { width: 100%; }
 
   .toolbar { flex-wrap: wrap; }
   .search { flex-basis: 100%; }

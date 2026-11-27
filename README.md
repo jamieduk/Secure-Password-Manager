@@ -16,6 +16,7 @@ Default master password: **12345678**
 - Show/hide and copy buttons for usernames and passwords.
 - Encrypted export to a JSON file and encrypted import back into the vault.
 - Imports merge into the existing vault; existing entries are never overwritten or removed. Exact duplicates are skipped.
+- Change master password while unlocked. The entire vault is re-encrypted with the new password.
 - Responsive dark UI.
 - **Back** button in the top-left that returns to `/apps/`.
 
@@ -40,6 +41,7 @@ Opening `index.html` directly with `file://` may work in some browsers, but a lo
 4. Use **Show** / **Hide** to reveal a password and **Copy** to place a value on the clipboard.
 5. Use **Edit** to update an entry or **Delete** to remove it (with confirmation).
 6. **Lock** clears the unlocked session and returns to the login screen.
+7. Use **Change password** while unlocked to set a new master password. Enter the current password, then the new password twice. The vault is re-encrypted and you stay signed in.
 
 ## Import and export
 
@@ -53,6 +55,7 @@ Keep encrypted exports as backups. Browser storage can be cleared by the browser
 - The master password is never written to storage. A PBKDF2-SHA-256 hash (250,000 iterations, random salt) is used only to verify login.
 - A separate random salt derives the AES-GCM 256-bit encryption key.
 - The vault is re-encrypted with a fresh random IV every time it is saved.
+- Changing the master password generates new salts and a new verification hash, then re-encrypts every entry with a key derived from the new password before writing to `localStorage`. The old password no longer unlocks the vault.
 - `localStorage` key `pm.v1` contains only salts, the verification hash, and ciphertext.
 - Export files use the same PBKDF2 + AES-GCM scheme.
 - There are no network requests; everything stays in the browser.
