@@ -4,6 +4,8 @@ https://github.com/jamieduk/Secure-Password-Manager
 
 A self-contained password manager built with plain HTML, CSS, and JavaScript. Entries are stored in the browser's `localStorage` and encrypted with a master password using the Web Crypto API.
 
+<img width="1492" height="488" alt="Screenshot From 2026-11-27 08-12-13" src="https://github.com/user-attachments/assets/0e2236dc-5c05-4f27-aed2-915a0b8c88a5" />
+
 Default master password: **12345678**
 
 ## Features
